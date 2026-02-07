@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>صور الحمام</title>
+<style>
+body {
+  font-family: Arial;
+  background:#f2f2f2;
+  text-align:center;
+}
+button {
+  padding:10px 15px;
+  margin:5px;
+  font-size:16px;
+}
+img {
+  width:150px;
+  margin:5px;
+  border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+<h2>أنواع الحمام</h2>
+
+<button onclick="search('حمام زاجل')">حمام زاجل</button>
+<button onclick="search('حمام كينج')">حمام كينج</button>
+<button onclick="search('حمام روماني')">حمام روماني</button>
+
+<div id="images"></div>
+
+<script>
+function search(type){
+  fetch(`https://api.unsplash.com/search/photos?query=${type}&client_id=UNSPLASH_KEY`)
+  .then(res => res.json())
+  .then(data => {
+    images.innerHTML = "";
+    data.results.forEach(img => {
+      let i = document.createElement("img");
+      i.src = img.urls.small;
+      images.appendChild(i);
+    });
+  });
+}
+</script>
+</body>
+</html>
